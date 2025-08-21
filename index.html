@@ -11,11 +11,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
     <style>
         :root {
-          --bg-dark: #0f0f0f;
-          --bg-card: #1a1a1a;
-          --gold: #d4af37;
-          --text-light: #f5f5f5;
-          --text-muted: #b5b5b5;
+            --bg-dark: #0f0f0f;
+            --bg-card: #1a1a1a;
+            --gold: #d4af37;
+            --text-light: #f5f5f5;
+            --text-muted: #b5b5b5;
         }
 
         body {
@@ -36,6 +36,14 @@
             font-family: 'Playfair Display', serif;
             font-weight: 700;
             letter-spacing: -0.5px;
+        }
+        
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .hover\:gold-text:hover {
+            color: var(--gold);
         }
 
         .hero-bg {
@@ -124,6 +132,14 @@
             background: #e1c562;
         }
         
+        @media (max-width: 480px) {
+          .cta-button {
+            display: block;
+            width: 100%;
+            text-align: center;
+          }
+        }
+
         .contact-button {
             display: inline-flex;
             align-items: center;
@@ -158,10 +174,6 @@
         }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         
-        #main-headline-container {
-             min-height: 100px; 
-        }
-        
         #main-headline {
             white-space: normal;
         }
@@ -175,10 +187,12 @@
     <div id="preloader"><div class="loader"></div></div>
 
     <div id="main-content" class="hidden-content">
-        <header id="header" class="bg-black/80 backdrop-blur-sm fixed w-full top-0 z-50 transition-all duration-300">
-            <div class="container mx-auto px-6 py-2 flex justify-between items-center">
+        <!-- ALTERAÇÃO APLICADA AQUI: Padding inicial do header aumentado -->
+        <header id="header" class="bg-black/80 backdrop-blur-sm fixed w-full top-0 z-50 transition-all duration-300 py-3">
+            <div class="container mx-auto px-6 flex justify-between items-center">
                 <a href="#inicio" class="flex items-center">
-                    <img src="imagens/Logo.png" alt="JLM Performance Logo" class="h-40">
+                    <!-- ALTERAÇÃO APLICADA AQUI: Tamanho do logo aumentado -->
+                    <img src="imagens/Logo.png" alt="JLM Performance Logo" class="h-20 md:h-28">
                 </a>
                 <nav class="hidden md:flex space-x-8">
                     <a href="#inicio" class="text-gray-300 hover:gold-text transition duration-300">Início</a>
@@ -202,20 +216,20 @@
             </div>
         </header>
 
-        <section id="inicio" class="hero-bg h-screen flex items-center justify-center relative">
-            <div class="text-center px-6 z-10">
+        <section id="inicio" class="hero-bg min-h-screen flex justify-center items-center relative py-24 sm:py-32">
+            <div class="text-center px-6 z-10 max-w-2xl mx-auto">
                 <div id="main-headline-container">
-                    <h1 id="main-headline" class="text-4xl md:text-6xl gold-text leading-tight mb-4">
-                        <!-- O texto será inserido via JS -->
+                    <h1 id="main-headline" class="text-2xl sm:text-3xl md:text-5xl lg:text-6xl text-white leading-tight mb-4 fade-in">
+                        Excelência em<br>Reestruturação e<br>Crescimento<br>Empresarial
                     </h1>
                 </div>
-                <p class="text-lg md:text-xl text-gray-300 mb-6 max-w-3xl mx-auto fade-in" style="transition-delay: 2.5s;">
+                <p class="text-lg md:text-xl text-gray-200 mb-6 max-w-3xl mx-auto fade-in" style="transition-delay: 0.5s;">
                     Mais de 50 anos de experiência em liderança corporativa, conduzindo empresas na superação de desafios críticos e na consolidação de resultados sustentáveis.
                 </p>
-                <p class="text-md md:text-lg gold-text mb-8 max-w-3xl mx-auto fade-in font-semibold" style="transition-delay: 2.8s;">
+                <p class="text-md md:text-lg text-gray-200 mb-8 max-w-3xl mx-auto fade-in" style="transition-delay: 0.8s;">
                     Decisões estratégicas que garantem resiliência financeira e competitividade duradoura para a sua empresa.
                 </p>
-                <a href="#contato" class="cta-button fade-in" style="transition-delay: 3.1s;">
+                <a href="#contato" class="cta-button fade-in" style="transition-delay: 1.1s;">
                     Agendar Reunião Estratégica
                 </a>
             </div>
@@ -231,6 +245,7 @@
                     </p>
                     <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
                         <div class="flex flex-col md:flex-row items-center text-center md:text-left gap-8 fade-in">
+                            <!-- Imagem substituída por um placeholder -->
                             <img src="imagens/Leonardo.jpg" alt="Leonardo Fadel" class="w-48 h-48 rounded-full object-cover border-4 border-gray-700 shadow-lg flex-shrink-0">
                             <div>
                                 <h3 class="text-2xl text-white mb-2">Leonardo Fadel</h3>
@@ -241,6 +256,7 @@
                             </div>
                         </div>
                         <div class="flex flex-col md:flex-row items-center text-center md:text-left gap-8 fade-in">
+                            <!-- Imagem substituída por um placeholder -->
                             <img src="imagens/Marco.jpg" alt="Marco Costa" class="w-48 h-48 rounded-full object-cover border-4 border-gray-700 shadow-lg flex-shrink-0">
                             <div>
                                 <h3 class="text-2xl text-white mb-2">Marco Costa</h3>
@@ -359,6 +375,7 @@
                     <div class="grid md:grid-cols-2 gap-12 lg:gap-20 max-w-4xl mx-auto">
                         <!-- Card Leonardo -->
                         <div class="card p-8 flex flex-col items-center text-center fade-in">
+                            <!-- Imagem substituída por um placeholder -->
                             <img src="imagens/Leonardo.jpg" alt="Leonardo Fadel" class="w-32 h-32 rounded-full object-cover border-4 border-gray-700 shadow-lg mb-4">
                             <h3 class="text-xl text-white mb-1">Leonardo Fadel</h3>
                             <p class="gold-text font-semibold text-sm mb-4">Sócio-Fundador</p>
@@ -371,6 +388,7 @@
                         </div>
                         <!-- Card Marco -->
                         <div class="card p-8 flex flex-col items-center text-center fade-in" style="transition-delay: 100ms;">
+                            <!-- Imagem substituída por um placeholder -->
                             <img src="imagens/Marco.jpg" alt="Marco Costa" class="w-32 h-32 rounded-full object-cover border-4 border-gray-700 shadow-lg mb-4">
                             <h3 class="text-xl text-white mb-1">Marco Costa</h3>
                             <p class="gold-text font-semibold text-sm mb-4">Sócio-Fundador</p>
@@ -403,27 +421,8 @@
             mainContent.classList.add('visible-content');
             setTimeout(() => { 
                 preloader.style.display = 'none';
-                
-                const headline = document.getElementById('main-headline');
-                const text = "Excelência em Reestruturação e Crescimento Empresarial";
-                typeWriter(headline, text, 40);
-
             }, 500);
         };
-
-        function typeWriter(element, text, speed) {
-            let i = 0;
-            element.innerHTML = '';
-            
-            function type() {
-                if (i < text.length) {
-                    element.innerHTML += text.charAt(i);
-                    i++;
-                    setTimeout(type, speed);
-                }
-            }
-            type();
-        }
 
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
@@ -431,18 +430,25 @@
             mobileMenu.classList.toggle('hidden');
         });
 
-        document.querySelectorAll('#mobile-menu a, #header a').forEach(link => {
-            link.addEventListener('click', () => {
-                if (!mobileMenu.classList.contains('hidden')) {
-                    mobileMenu.classList.add('hidden');
+        document.querySelectorAll('#mobile-menu a, nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (link.getAttribute('href').startsWith('#')) {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
                 }
             });
         });
         
         const header = document.getElementById('header');
         window.addEventListener('scroll', () => {
-            header.classList.toggle('py-2', window.scrollY > 50);
-            header.classList.toggle('py-3', window.scrollY <= 50);
+            if (window.scrollY > 50) {
+                header.classList.remove('py-3');
+                header.classList.add('py-2');
+            } else {
+                header.classList.remove('py-2');
+                header.classList.add('py-3');
+            }
         });
 
         const faders = document.querySelectorAll('.fade-in');
